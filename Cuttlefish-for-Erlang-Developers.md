@@ -14,7 +14,7 @@ As the Erlang developer, you are the person responsible for being the ambassador
 ┌--------------------┐                                                                      ┌--------------------┐
 | <app>.conf         |                                                                      | app.config         |
 |--------------------|       {mapping,                       {translation,                  | -------------------|
-| my.setting = value | --->   "my.setting",            --->   "<dependency>.setting",  ---> | [{<dependency, [   |
+| my.setting = value | --->   "my.setting",            --->   "<dependency>.setting",  ---> | [{<dependency>, [  |
 | ...                |        "<dependency>.setting",         fun(Conf) ->                  |    {setting, value}|
 |                    |        []}.                              %% erlang fun               |  ]}, ... ].        |
 └--------------------┘                                        end}.                         └--------------------┘
