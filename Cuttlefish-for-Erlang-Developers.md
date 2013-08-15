@@ -46,7 +46,7 @@ Attributes is a proplist, and let's assume you know how those work. Here are the
 * `datatype` - This is the datatype for the field
 * `enum` - If the datatype is `enum`, then this is the set of valid values for this field.
 * `advanced` - If this is set to true, this value will be in the generated `app.config`, but not the generated `.conf` file. It still can be overridden in the `.conf` file, you just have to know about it. It's a ways of adding "undocumented knobs"
-* `include_default` - If there is a substitutable value in the ConfKey, in the generated `.conf` file, this value is substituted. (don't worry if that last one didn't make so much sense now, I'll explain more below)
+* `include_default` - If there is a substitutable value in the ConfKey, in the generated `.conf` file, this value is substituted. (don't worry if that last one didn't make so much sense now, I'll explain more <a href="#more-about-include_default">below</a>)
 
 The best way to get it, is to take a look at some examples. Let's start with riak's ring_size.
 
