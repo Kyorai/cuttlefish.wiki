@@ -67,7 +67,7 @@ First of all, comments before the `@doc` annotation are ignored, so feel free to
   "Default ring creation size.  Make sure it is a power of 2,",
   "e.g. 16, 32, 64, 128, 256, 512 etc"
 ].
-``` 
+```
 
 Then, we can also see from `element(1)` that this is a mapping. `element(2)` says that it's represented by "ring_size" in the `riak.conf` file. `element(3)` says that it's "riak_core.ring_creation_size" in the `app.config`. We also know from the attibutes that it is an integer, and that it will appear in the generated `riak.conf` file with a value of 64. It just so happens that the default is also 64, but that's specified in riak_core's app.src. 
 
