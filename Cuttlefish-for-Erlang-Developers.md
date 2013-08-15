@@ -31,7 +31,7 @@ First of all, there's one annotation respected by Cuttlefish and that's `@doc`. 
 
 Aside from documentation, there is plenty going on with mappings, but the basic form is as follows:
 ```erlang
-%% {atom(), string(), string(), proplist()}
+%% {mapping, string(), string(), proplist()}
 Mapping = {mapping, ConfKey, ErlangConfMapping, Attributes}. 
 ```
 
@@ -91,7 +91,7 @@ Actually, they're pretty easy.
 A translation looks like this:
 
 ```erlang
-%% {atom(), string, fun(proplist()) -> term()}
+%% {translation, string(), fun((proplist()) -> term())}
 Translation = {translation, ErlangConfMapping, TranslationFunction}.
 ```
 
