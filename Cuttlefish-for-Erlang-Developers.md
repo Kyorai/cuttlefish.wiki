@@ -46,7 +46,7 @@ Attributes is a proplist, and let's assume you know how those work. Here are the
 * `datatype` - This is the datatype for the field
 * `enum` - If the datatype is `enum`, then this is the set of valid values for this field.
 * `advanced` - If this is set to true, this value will be in the generated `app.config`, but not the generated `.conf` file. It still can be overridden in the `.conf` file, you just have to know about it. It's a ways of adding "undocumented knobs"
-* `include_default` - If there is a substitutable value in the ConfKey, in the generated `.conf` file, this value is substituted. (don't worry if that last one didn't make so much sense now)
+* `include_default` - If there is a substitutable value in the ConfKey, in the generated `.conf` file, this value is substituted. (don't worry if that last one didn't make so much sense now, I'll explain more below)
 
 The best way to get it, is to take a look at some examples. Let's start with riak's ring_size.
 
@@ -66,7 +66,7 @@ First of all, comments before the `@doc` annotation are ignored, so feel free to
 [
   "Default ring creation size.  Make sure it is a power of 2,",
   "e.g. 16, 32, 64, 128, 256, 512 etc"
-]
+].
 ``` 
 
 Then, we can also see from `element(1)` that this is a mapping. `element(2)` says that it's represented by "ring_size" in the `riak.conf` file. `element(3)` says that it's "riak_core.ring_creation_size" in the `app.config`. We also know from the attibutes that it is an integer, and that it will appear in the generated `riak.conf` file with a value of 64. It just so happens that the default is also 64, but that's specified in riak_core's app.src. 
