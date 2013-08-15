@@ -239,6 +239,7 @@ See the `$name`? it can be anything! Then the translation is "smart" enough to p
 
 Also, notice the `{datatype, ip}`, that is smart enough to turn "IP:Port" into {IP, Port}. Don't worry, it works for IPv6 too. We'll publish a complete list of datatypes in this readme after we finish the validation piece.
 
+### more about include_default
 This is the perfect place to talk about 'include_default'. If there's a wildcard in the ConfKey, we don't want to include that wildcard in the default generated `.conf` file, so we need an example. The value from `include_default` provides that sample. So, the generated `.conf` looks like this:
 
 ```
