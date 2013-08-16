@@ -289,7 +289,7 @@ of list data structure on the right hand side of our `.conf` file.
 Instead we took a "list element per line" approach. We wanted to give
 you a syntax that was something like this:
 
-```
+```ini
 listener.http.internal = 127.0.0.1:8098
 listener.http.external = 10.0.0.1:80
 ```
@@ -336,7 +336,7 @@ the default generated `.conf` file, so we need an example. The value
 from `include_default` provides that sample. So, the generated `.conf`
 looks like this:
 
-```
+```ini
 ## listener.http.<name> is an IP address and TCP port that the Riak
 ## HTTP interface will bind.
 listener.http.internal = 127.0.0.1:8098
