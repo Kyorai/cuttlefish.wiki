@@ -1,5 +1,5 @@
 # Existing Datatypes
-As of 8/16/2013, Cuttlefish supports the following datatypes:
+As of 8/21/2013, Cuttlefish supports the following datatypes:
 
 ## integer
 
@@ -20,8 +20,6 @@ to be different datatypes.
 
 `string` is the default datatype. Everything in a `.conf` file is a
 string anyway, so we're guaranteed a successful conversion.
-
-# Datatypes scheduled for addition
 
 ## duration 
 
@@ -48,16 +46,23 @@ Keep your eyes on this file
 [cuttlefish_duration.erl](https://github.com/basho/cuttlefish/blob/master/src/cuttlefish_duration.erl)
 for developments on this.
 
+`duration` will convert automatically to milliseconds in your app.config. If you want it to be seconds instead of milliseconds, just use the datatype `duration_secs`. It will round up to the nearest second, so `1ms` = `999ms` = `1s`. Confused? You won't be, after this week's episode of...Soap.
+
+## bytesize
+
+In your app.config, these will end up as bytes in integers, so 1kb = 1024.
+
+`bytesize` will work pretty much like `duration` but with three differences.
+
+* The units will are `mb`, `kb`, and `gb`
+* If no unit is specified, it's just bytes
+* You will only be able to use ONE unit. e.g. no `4gb3kb` <- that makes no sense!
+
+# Datatypes scheduled for addition
+
 ## file / dir
 
 file / dir only exists as an idea at this point. It will allow for
 included validators like `valid path` and `exists`. Some files may
 need to exist, some may not. some may need to be writable. I'm not
 sure this makes the first release.
-
-## size
-
-`size` will work pretty much like `duration` but with two differences.
-
-* The units will be things like `mb`, `kb`, and `gb`
-* You will only be able to use ONE unit. e.g. no `4gb3kb` <- that makes no sense!
