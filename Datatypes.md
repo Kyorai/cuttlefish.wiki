@@ -42,11 +42,11 @@ The following units are supported:
 You can use any combination of these. I'm not sure why you'd want to
 specify `1w13ms`, but you can.
 
-Did I mention you can use floats here? "0.5d"? no probalo.
+Did I mention you can use floats here? `0.5d`? no probalo.
 
 `duration` will convert automatically to BaseUnit in your app.config. 
 If you want it to be seconds instead of milliseconds, just use the 
-datatype {duration, s}`. It will round up to the nearest second, so 
+datatype `{duration, s}`. It will round up to the nearest second, so 
 `1ms` = `999ms` = `1s`. Confused? You won't be, after this week's 
 episode of...Soap.
 
