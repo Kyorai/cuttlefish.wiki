@@ -75,8 +75,6 @@ Here are the keys in that proplist that we work with:
   setting, but the setting is commented out and the value is set to
   this value.
 * `datatype` - This is the datatype for the field
-* `enum` - If the datatype is `enum`, then this is the set of valid
-  values for this field.
 * `level` - If this is set to anything but `basic`, this value will be 
   in the generated `app.config`, but not the generated `.conf` file. 
   It still can be overridden in the `.conf` file, you just have to
@@ -86,6 +84,7 @@ Here are the keys in that proplist that we work with:
   ConfKey, in the generated `.conf` file, this value is substituted.
   (don't worry if that last one didn't make so much sense now, I'll
   explain more [[below|Cuttlefish-for-Erlang-Developers#more-about-include_default]])
+* `validators` - the list of names for validators for this mapping.
 
 The best way to get it, is to take a look at some examples. Let's
 start with riak's ring_size.
@@ -379,3 +378,29 @@ end}.
 Right now, we're leaving it up to the translation fun to tokenize the
 string and extract the username, but it shouldn't have to. We should
 provide helpers for this, and we will.
+
+# Validators
+
+You can write validator functions to perform advanced validation for mappings. Let's take the ring size in riak as an example:
+
+```erlang
+{validator, "ring_size", "not a power of 2 greater than 1",
+ fun(Size) -> 
+  Size > 1 andalso (Size band (Size-1) =:= 0)
+ end}.
+```
+
+What we're saying here is that ring_size has to be an integer that's a power of 2 and greater than 1.
+
+So how does this get triggered?
+
+```erlang
+{mapping, "ring_size", "riak_core.ring_creation_size", [
+  {datatype, integer},
+  {default, 64},
+  {commented, 64},
+  {validators, ["ring_size"]}
+]}.
+```
+
+The `validators` property of a mapping. They happen to have the same name here, but the idea is that they can be reused on multiple mappings, and you can add as many as you want.
