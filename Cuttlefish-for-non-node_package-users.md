@@ -1,6 +1,12 @@
 Basically you've to follow the steps outlined in the [Cuttlefish for node_package users](https://github.com/basho/cuttlefish/wiki/Cuttlefish-for-node_package-users) guide, but there are some additions since you don't get the free changes to your startup scripts.
 
-What you have to do is to adjust your startup scripts to honor the configuration options of cuttlefish and make the fish generate your configs. If you're using rebar generated releases the file should be in rel/files/<your app>
+First of you need to make sure the cuttlefish binary (aka escript) gets copied over to your release, you can do this by adding this line to your reltool.config in `overlay` section:
+
+```erlang
+           {copy, "../deps/cuttlefish/cuttlefish", "bin/cuttlefish"},
+```
+
+Then what you have to do is to adjust your startup scripts to honor the configuration options of cuttlefish and make the fish generate your configs. If you're using rebar generated releases the file should be in rel/files/<your app>
 
 So lets look at the parts that need to change. (extra from the node_package code for cuttlefish)
 
