@@ -88,3 +88,5 @@ Since we don't have a app.conf and vm.args when using cuttlefish we need to chan
 Please note that your schema folder might be different, so you might need to replace `$RUNNER_BASE_DIR/share/schema/` with whatever place you specified in the `reltoo.conf` as a destination for the `.schema` files.
 
 That's it, happy cuttling!
+
+**Note**: `distributed_cookie` and `nodename` in the snippets above are defined as mappings in your schema files and should be adjusted for your desired naming scheme.
