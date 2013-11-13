@@ -6,7 +6,14 @@ First of you need to make sure the cuttlefish binary (aka escript) gets copied o
            {copy, "../deps/cuttlefish/cuttlefish", "bin/cuttlefish"},
 ```
 
-Then what you have to do is to adjust your startup scripts to honor the configuration options of cuttlefish and make the fish generate your configs. If you're using rebar generated releases the file should be in rel/files/<your app>
+If you want to have a custom named `.conf` file you also need to put a `rebar.config` into the `rel/` folder containing the like:
+
+```erlang
+{cuttlefish_filename, "sniffle.conf"}.
+```
+ 
+
+Then what you have to do is to adjust your startup scripts to honor the configuration options of cuttlefish and make the fish generate your configs. If you're using rebar generated releases the file should be in `rel/files/<your app>`
 
 So lets look at the parts that need to change. (extra from the node_package code for cuttlefish)
 
