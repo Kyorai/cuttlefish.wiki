@@ -172,7 +172,7 @@ at one, you'll like it better in practice.
 { translation,
   "riak_kv.anti_entropy",
   fun(Conf) ->
-    Setting = proplists:get_value("anti_entropy", Conf), 
+    Setting = cuttlefish_util:conf_get_value("anti_entropy", Conf), 
     case Setting of
       on -> {on, []};
       debug -> {on, [debug]};
@@ -227,15 +227,15 @@ There are other cases when multiple values turn into a single
 { translation,
   "lager.handlers",
   fun(Conf) ->
-    SyslogHandler = case proplists:get_value("log.syslog", Conf) of
+    SyslogHandler = case cuttlefish_util:conf_get_value("log.syslog", Conf) of
       on ->  {lager_syslog_backend, ["riak", daemon, info]};
       _ -> undefined
     end,
-    ErrorHandler = case proplists:get_value("log.error.file", Conf) of
+    ErrorHandler = case cuttlefish_util:conf_get_value("log.error.file", Conf) of
       undefined -> undefined;
       ErrorFilename -> {lager_file_backend, [{file, ErrorFilename}, {level, error}]}
     end,
-        ConsoleHandler = case proplists:get_value("log.console.file", Conf) of
+        ConsoleHandler = cuttlefish_util:conf_get_value("log.console.file", Conf) of
           undefined -> undefined;
           ConsoleFilename -> {lager_file_backend, [{file, ConsoleFilename}, {level, info}]}
         end,
