@@ -1,4 +1,3 @@
-# Existing Datatypes
 As of January 2014, Cuttlefish supports the following datatypes:
 
 ## integer
