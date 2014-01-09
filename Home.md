@@ -20,7 +20,7 @@ user you are:
 * [[Cuttlefish for Erlang Developers]]
 * [[Datatypes]]
 * [[Unit Testing A Schema]]
-* [[Developers Cuttlefish API]]
+* [[Cuttlefish Developer's API]]
 
 ## Builder/Packager of Erlang Applications
 
