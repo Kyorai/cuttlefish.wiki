@@ -11,7 +11,7 @@ This is the list of schema files you're testing. If you've followed our conventi
 to access it, set this argument to `["../priv/myappname.schema"]`. If it gets too big and you need multiple files, just append to this list.
 
 ### Expected Processed Conf
-This is in the same syntax and the Conf proplist that translations expect. See [[Translations and the Conf Proplist|Cuttlefish-for-Erlang-Developers#Translations-and-the-Conf-proplist]]
+This is in the same syntax and the Conf proplist that translations expect. See [[Translations and the Conf Proplist|Cuttlefish-for-Erlang-Developers#translations-and-the-conf-proplist]]
 
 ### Mustache Context
 
