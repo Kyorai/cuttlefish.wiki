@@ -11,7 +11,7 @@ If you want to have a custom named `.conf` file you also need to put a `rebar.co
 ```erlang
 {cuttlefish_filename, "sniffle.conf"}.
 ```
- 
+
 
 Then what you have to do is to adjust your startup scripts to honor the configuration options of cuttlefish and make the fish generate your configs. If you're using rebar generated releases the file should be in `rel/files/<your app>`
 
@@ -28,7 +28,7 @@ if [ -z "$NAME_ARG" ]; then
 fi
 ```
 
-has to change to: 
+has to change to:
 
 ```bash
 # Extract the target node name from node.args

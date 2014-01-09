@@ -32,29 +32,52 @@ art:
 ```
 
 
-## The Schema
+# The Schema
 
-There are two types of Schema elements in Cuttlefish: `mapping` and
-`translation`. It's easy to tell the difference! They're bolth tuples,
-and the first element is an atom, either `mapping` or `translation`.
-You're welcome.
+There are three types of Schema elements in Cuttlefish: `mapping`, `translation`
+and `validator`. It's easy to tell the difference! They're all tuples, and the
+first element is an atom: `mapping`, `translation`, or `validator`. You're welcome.
 
 ## Mappings
 
-First of all, there's one annotation respected by Cuttlefish and
-that's `@doc`. If you write a multiline `@doc` it will be included in
-your generated `.conf` file. One day it could even be available
+
+### @ - Annotations
+Mappings are the only schema element type that support annotations and there are
+two available: `@doc` and `@see`.
+
+**@doc**: If you write a multiline `@doc` it will be included in
+your generated `.conf` file. These docs will be available
 programatically. We chose to make it an annotation because as
 Erlangers, you already know and love `@doc` AND we didn't want you to
 worry about multiline strings and an array of strings as a member of a
 proplist. This just seemed cleaner.
+
+**@see**: If you already wrote an `@doc` for a setting, but you were descibring 
+how multiple settings work together, you can just specify an `@see` to that 
+mappings name. It's just a pointer to additional documentation.
+
+```erlang
+%% @doc 'a.x' and 'a.y' set the start coordinate
+{mapping, "a.x", "app.a.x", []}.
+
+%% @see a.x
+{mapping, "a.y", "app.a.y", []}.
+```
+
+**Note:** Cuttlefish has a bit of fun with these when generating your default
+`.conf` file. It will include the documentation inline if you have a `@doc`.
+If you also have a `@see`, it will include references to those other settings.
+If it only has an `@see`, it will include the `@doc` of the `mapping` you
+specified in the `@see`. 
+
+### Elements of the mapping tuple
 
 Aside from documentation, there is plenty going on with mappings, but
 the basic form is as follows:
 
 ```erlang
 %% {mapping, string(), string(), proplist()}
-Mapping = {mapping, ConfKey, ErlangConfMapping, Attributes}. 
+Mapping = {mapping, ConfKey, ErlangConfMapping, Attributes}.
 ```
 
 * `element(1, Mapping) = mapping`
@@ -72,22 +95,27 @@ Here are the keys in that proplist that we work with:
   defined, then it is not generated in the `app.config`
 * `commented` - If this is defined, then when you generate a `.conf`
   file the documentation for this setting appears, along with the
-  setting, but the setting is commented out and the value is set to
+  setting, but the setting is commented out and that comment includes
   this value.
-* `datatype` - This is the datatype for the field
-* `level` - If this is set to anything but `basic`, this value will be 
-  in the generated `app.config`, but not the generated `.conf` file. 
+* `datatype` - This is the datatype for the field. For a list of those,
+  check [[Datatypes]].
+* `level` - If this is set to anything but `basic`, this value will be
+  in the generated `app.config`, but not the generated `.conf` file.
   It still can be overridden in the `.conf` file, you just have to
   know about it. It's a way of adding "undocumented knobs".
-  valid values are: `basic`, `intermediate` and `advanced`
+  valid values are: `basic`, `intermediate` and `advanced`.
 * `include_default` - If there is a substitutable value in the
   ConfKey, in the generated `.conf` file, this value is substituted.
   (don't worry if that last one didn't make so much sense now, I'll
   explain more [[below|Cuttlefish-for-Erlang-Developers#more-about-include_default]])
 * `validators` - the list of names for validators for this mapping.
+* `merge` - is the only thing included just as an atom. It specifies
+  that this is suplimental to an existing mapping, not a replacement 
+  mapping. The default behavior is to replace an existing mapping 
+  with this newer one 
 
 The best way to get it, is to take a look at some examples. Let's
-start with riak's ring_size.
+start with Riak's ring_size.
 
 ```erlang
 %% example of super basic mapping
@@ -132,10 +160,20 @@ that there's an `app.config` out there that looks like this:
 
 and that we're concerned with X.
 
+### An important note on Cuttlefish's Philosophy
+
+Here at cuttlefish, one thing we're really disturbed by is this idea of
+a "magic number". A magic number is a setting that we're not actually 
+sure where the default value comes from. In the above example it comes 
+from riak_core's app.src file, but they can come from anywhere, even 
+the dreaded `application:get_env/3`.
+
+We encourage every mapping in a cuttlefish schema to set an explicit default. In that case your application has a single location for default values, and it generates a complete `app.config`.
+
 Now, if life were as simple as 1:1 mappings like this, we'd be done.
 But it's not, and so we need to introduce translations.
 
-## Lost in Translations
+# Lost in Translations
 
 Actually, they're pretty easy.
 
@@ -161,22 +199,26 @@ Ok, that does sound more confusing than it should. Let's take a look
 at one, you'll like it better in practice.
 
 ```erlang
-%% Slightly more complex mapping with translation layer
-%% @doc enable active anti-entropy subsystem
+%% @doc How Riak will repair out-of-sync keys. Some features require
+%% this to be set to 'active', including search.
+%%
+%% * active: out-of-sync keys will be repaired in the background
+%% * passive: out-of-sync keys are only repaired on read
+%% * active-debug: like active, but outputs verbose debugging
+%%   information
 {mapping, "anti_entropy", "riak_kv.anti_entropy", [
-  {datatype, enum},
-  {enum, [on, off, debug]},
-  {default, on}
+  {datatype, {enum, [active, passive, 'active-debug']}},
+  {default, active}
 ]}.
 
-{ translation,
-  "riak_kv.anti_entropy",
-  fun(Conf) ->
-    Setting = cuttlefish_util:conf_get_value("anti_entropy", Conf), 
+{translation,
+ "riak_kv.anti_entropy",
+ fun(Conf) ->
+    Setting = cuttlefish:conf_get("anti_entropy", Conf),
     case Setting of
-      on -> {on, []};
-      debug -> {on, [debug]};
-      off -> {off, []};
+      active -> {on, []};
+      'active-debug' -> {on, [debug]};
+      passive -> {off, []};
       _Default -> {on, []}
     end
   end
@@ -184,21 +226,34 @@ at one, you'll like it better in practice.
 ```
 
 See what's happening? First of all, you need a mapping. If you don't
-have one, don't bother writing a translation for it. The mapping we
-defined for "anti_entropy" says that it's an enum with values "on",
-"off", and "debug". The configuration in the `app.config` is more
+have one, don't bother writing a translation for it. It will not get run.
+It will also not get run if you have a mapping for it, but you don't have a value for it. That value can be a `default` in the mapping *or* set in your `.conf` file. The mapping we defined for "anti_entropy" says that it's an enum with values "active",
+"passive", and "active-debug". The configuration in the `app.config` is more
 complicated. Basically, it works like this:
 
-* on - {on, []}
-* off - {off, []}
-* debug - {on, [debug]}
+* active - {on, []}
+* passive - {off, []}
+* active-debug - {on, [debug]}
 
 It's a relatively simple translation, but we want to spare
 non-Erlangers from this very Erlangy syntax. So, we give them the
-values "on", "off", and "debug" and the translation "translates" them
+values "active", "passive", and "active-debug" and the translation "translates" (not just a clever nickname!) them
 into the erlang value we expect.
 
-## The Curious Case of Lager Config
+### Translations and the Conf proplist
+
+You may have noticed that the translation fun takes an argument `Conf`. `Conf` is a cool proplist and needs to get its "props". Here are some fun facts about `Conf`:
+
+By the time `Conf` gets to this function, a lot has happened since it was a `.conf` file. First of all, if you omitted a variable in your `.conf` file, but it had a `default`, that default value is in `Conf`.
+
+`Conf` is a proplist, but it's keys are no longer in the form "a.b.c". For "easier" erlang processing (pattern matching, etc), the keys come in the form ["a", "b", "c"]. The values are also different. As you might imagine, in the `.conf` file, they're all just strings. If you specified a `datatype` in the `mapping`, it will be transformed into that erlang type by the time it gets here.
+
+There are convenience functions in the `cuttlefish` module for accessing these. They allow you to pass variables in with either "a.b.c" or ["a", "b", "c"] notation. For more on that, see the `cuttlefish_variable` module.
+
+See the [[Developers Cuttlefish API]] page for more.
+
+
+### The Curious Case of Lager Config
 
 There are other cases when multiple values turn into a single
 `app.config` complex data structure. Take lager as an example.
@@ -227,19 +282,19 @@ There are other cases when multiple values turn into a single
 { translation,
   "lager.handlers",
   fun(Conf) ->
-    SyslogHandler = case cuttlefish_util:conf_get_value("log.syslog", Conf) of
+    SyslogHandler = case cuttlefish:conf_get("log.syslog", Conf) of
       on ->  {lager_syslog_backend, ["riak", daemon, info]};
       _ -> undefined
     end,
-    ErrorHandler = case cuttlefish_util:conf_get_value("log.error.file", Conf) of
+    ErrorHandler = case cuttlefish:conf_get("log.error.file", Conf) of
       undefined -> undefined;
       ErrorFilename -> {lager_file_backend, [{file, ErrorFilename}, {level, error}]}
     end,
-        ConsoleHandler = cuttlefish_util:conf_get_value("log.console.file", Conf) of
+        ConsoleHandler = cuttlefish:conf_get("log.console.file", Conf) of
           undefined -> undefined;
           ConsoleFilename -> {lager_file_backend, [{file, ConsoleFilename}, {level, info}]}
         end,
-        lists:filter(fun(X) -> X =/= undefined end, [SyslogHandler, ErrorHandler, ConsoleHandler]) 
+        lists:filter(fun(X) -> X =/= undefined end, [SyslogHandler, ErrorHandler, ConsoleHandler])
   end
 }.
 ```
@@ -263,7 +318,7 @@ this:
           ]},
 ```
 
-## Lists and Proplists and $names, oh my!
+### Lists and Proplists and $names, oh my!
 
 Sometimes you'll find yourself needing to map elements of a list or
 proplist. Consider the way we configure HTTP listeners for Riak.
@@ -302,18 +357,18 @@ group in a regex.
 %% HTTP Listeners
 %% @doc listener.http.<name> is an IP address and TCP port that the Riak
 %% HTTP interface will bind.
-{mapping, "listener.http.$name", "riak_core.http", [
+{mapping, "listener.http.$name", "riak_api.http", [
   {default, {"127.0.0.1", 8098}},
   {datatype, ip},
   {include_default, "internal"}
 ]}.
 
-{ translation,
-  "riak_core.http",
-    fun(Conf) ->
-        HTTP = cuttlefish_util:key_starts_with("listener.http.", Conf),
-        [ IP || {_, IP} <- HTTP]
-    end
+{translation,
+ "riak_api.http",
+  fun(Conf) ->
+      HTTP = cuttlefish_variable:filter_by_prefix("listener.http", Conf),
+      [ IP || {_, IP} <- HTTP]
+  end
 }.
 ```
 
@@ -324,9 +379,8 @@ we'll add the ability to refer back to $name as a variable, but for
 now, we didn't need to because in this case, name was a throwaway).
 
 Also, notice the `{datatype, ip}`, that is smart enough to turn
-"IP:Port" into {IP, Port}. Don't worry, it works for IPv6 too. We'll
-publish a complete list of datatypes in this readme after we finish
-the validation piece.
+"IP:Port" into {IP, Port}. Don't worry, it works for IPv6 too. More on
+[[Datatypes]].
 
 ### More about include_default
 
@@ -362,15 +416,17 @@ userlist in Riak Control:
 {translation,
 "riak_control.userlist",
 fun(Conf) ->
-  UserList1 = lists:filter(
-    fun({K, _V}) -> 
-      cuttlefish_util:variable_key_match(K, "riak_control.user.$username.password")
+  UserList = lists:filter(
+    fun({K, _V}) ->
+       cuttlefish_variable:is_fuzzy_match(K, string:tokens("riak_control.user.$username.password", "."))
     end,
     Conf),
-  UserList = [ begin
-    [_, _, Username, _] = string:tokens(Key, "."),
-    {Username, Password}
-  end || {Key, Password} <- UserList1]
+  Users = [ {Username, Password} || {[_, _, Username, _], Password} <- UserList ],
+  case Users of
+      [] ->
+          throw(unset);
+      _ -> Users
+  end
 
 end}.
 ```
@@ -385,7 +441,7 @@ You can write validator functions to perform advanced validation for mappings. L
 
 ```erlang
 {validator, "ring_size", "not a power of 2 greater than 1",
- fun(Size) -> 
+ fun(Size) ->
   Size > 1 andalso (Size band (Size-1) =:= 0)
  end}.
 ```
@@ -395,12 +451,35 @@ What we're saying here is that ring_size has to be an integer that's a power of 
 So how does this get triggered?
 
 ```erlang
+%% @doc Number of partitions in the cluster (only valid when first
+%% creating the cluster). Must be a power of 2, minimum 8 and maximum
+%% 1024.
 {mapping, "ring_size", "riak_core.ring_creation_size", [
   {datatype, integer},
   {default, 64},
-  {commented, 64},
-  {validators, ["ring_size"]}
+  {validators, ["ring_size^2", "ring_size_max", "ring_size_min"]},
+  {commented, 64}
 ]}.
+
+%% ring_size validators
+{validator, "ring_size_max", "2048 and larger are supported, but considered advanced config",
+ fun(Size) ->
+  Size =< 1024
+ end}.
+
+{validator, "ring_size^2", "not a power of 2",
+ fun(Size) ->
+  (Size band (Size-1) =:= 0)
+ end}.
+
+{validator, "ring_size_min", "must be at least 8",
+ fun(Size) ->
+  Size >= 8
+ end}.
 ```
 
-The `validators` property of a mapping. They happen to have the same name here, but the idea is that they can be reused on multiple mappings, and you can add as many as you want.
+In the end, we went with three different validators. The `validators` property of a mapping specifies which validators get run for a field.They can be reused on multiple mappings, and you can add as many as you want.
+
+# I like Eunit!
+
+Me too. It'd be pretty crazy to just write a bunch of Erlang and expect it to just work in your application. So we decided to give you a module of unit test helper functions: `cuttlefish_unit`. Please see the [[Unit Testing A Schema]] page.

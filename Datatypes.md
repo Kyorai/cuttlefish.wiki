@@ -22,7 +22,7 @@ to be different datatypes.
 `string` is the default datatype. Everything in a `.conf` file is a
 string anyway, so we're guaranteed a successful conversion.
 
-## {duration, BaseUnit = f | w | d | h | m | s | ms } 
+## {duration, BaseUnit = f | w | d | h | m | s | ms }
 
 `duration`s are fixed intervals of time, the largest unit of which
 will be a one week. Anything larger will have to be expressed in terms
@@ -44,26 +44,26 @@ specify `1w13ms`, but you can.
 
 Did I mention you can use floats here? `0.5d`? no probalo.
 
-`duration` will convert automatically to BaseUnit in your app.config. 
-If you want it to be seconds instead of milliseconds, just use the 
-datatype `{duration, s}`. It will round up to the nearest second, so 
-`1ms` = `999ms` = `1s`. Confused? You won't be, after this week's 
+`duration` will convert automatically to BaseUnit in your app.config.
+If you want it to be seconds instead of milliseconds, just use the
+datatype `{duration, s}`. It will round up to the nearest second, so
+`1ms` = `999ms` = `1s`. Confused? You won't be, after this week's
 episode of...Soap.
 
 ## bytesize
 
-In your app.config, these will end up as bytes in integers, 
+In your app.config, these will end up as bytes in integers,
 so 1KB = 1024.
 
-`bytesize` will work pretty much like `duration` but with three 
+`bytesize` will work pretty much like `duration` but with three
 differences.
 
 * The units will are `MB`, `KB`, and `GB`
 * If no unit is specified, it's just bytes
-* You will only be able to use ONE unit. e.g. no `4gb3kb` <- that 
+* You will only be able to use ONE unit. e.g. no `4gb3kb` <- that
 makes no sense!
 
-Note: lowercase units (i.e. `gb`, `mb`, and `kb`) are ok, but mixed 
+Note: lowercase units (i.e. `gb`, `mb`, and `kb`) are ok, but mixed
 case are not. That's to avoid confusion with Mega**bit**s
 
 # Datatypes scheduled for addition
