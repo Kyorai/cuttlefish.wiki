@@ -1,5 +1,3 @@
-# Unit Testing A Schema
-
 It's a great time to be an Engineer. You can test things before you build and ship them. Yay! Let's talk about the `cuttlefish_unit` module.
 
 ## Setup
