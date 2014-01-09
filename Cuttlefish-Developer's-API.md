@@ -1,5 +1,3 @@
-# Cuttlefish Developer's API
-
 These are functions that are useful in writing translations
 
 ## cuttlefish
