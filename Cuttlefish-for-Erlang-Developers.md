@@ -250,7 +250,7 @@ By the time `Conf` gets to this function, a lot has happened since it was a `.co
 
 There are convenience functions in the `cuttlefish` module for accessing these. They allow you to pass variables in with either "a.b.c" or ["a", "b", "c"] notation. For more on that, see the `cuttlefish_variable` module.
 
-See the [[Developers Cuttlefish API]] page for more.
+See the [[Cuttlefish Developer's API]] page for more.
 
 
 ### The Curious Case of Lager Config
