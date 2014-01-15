@@ -110,7 +110,7 @@ Here are the keys in that proplist that we work with:
   explain more [[below|Cuttlefish-for-Erlang-Developers#more-about-include_default]])
 * `validators` - the list of names for validators for this mapping.
 * `merge` - is the only thing included just as an atom. It specifies
-  that this is suplemental to an existing mapping, not a replacement 
+  that this is supplemental to an existing mapping, not a replacement 
   mapping. The default behavior is to replace an existing mapping 
   with this newer one 
 
