@@ -366,7 +366,7 @@ group in a regex.
 {translation,
  "riak_api.http",
   fun(Conf) ->
-      HTTP = cuttlefish_variable:filter_by_prefix("listener.http", Conf),
+      HTTP = cuttlefish_util:filter_by_variable_starts_with("listener.http", Conf),
       [ IP || {_, IP} <- HTTP]
   end
 }.
