@@ -99,11 +99,10 @@ Here are the keys in that proplist that we work with:
   this value.
 * `datatype` - This is the datatype for the field. For a list of those,
   check [[Datatypes]].
-* `level` - If this is set to anything but `basic`, this value will be
+* `hidden` - If this atom is present or set to true, this value will be
   in the generated `app.config`, but not the generated `.conf` file.
   It still can be overridden in the `.conf` file, you just have to
   know about it. It's a way of adding "undocumented knobs".
-  valid values are: `basic`, `intermediate` and `advanced`.
 * `include_default` - If there is a substitutable value in the
   ConfKey, in the generated `.conf` file, this value is substituted.
   (don't worry if that last one didn't make so much sense now, I'll
