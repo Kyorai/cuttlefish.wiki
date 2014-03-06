@@ -92,7 +92,7 @@ Since we don't have a app.conf and vm.args when using cuttlefish we need to chan
         CMD="$BINDIR/erlexec -boot $RUNNER_BASE_DIR/releases/$APP_VSN/$BOOTFILE -embedded $CONFIG_FILES -- ${1+"$@"}"
 ```
 
-Please note that your schema folder might be different, so you might need to replace `$RUNNER_BASE_DIR/share/schema/` with whatever place you specified in the `reltoo.conf` as a destination for the `.schema` files.
+Please note that your schema folder might be different, so you might need to replace `$RUNNER_BASE_DIR/share/schema/` with whatever place you specified in the `reltool.conf` as a destination for the `.schema` files.
 
 That's it, happy cuttling!
 
