@@ -97,3 +97,15 @@ Please note that your schema folder might be different, so you might need to rep
 That's it, happy cuttling!
 
 **Note**: `distributed_cookie` and `nodename` in the snippets above are defined as mappings in your schema files and should be adjusted for your desired naming scheme.
+
+### Generating a default conf file
+
+You can manually generate a default .conf file from your schemas at any time with the following snippet.
+
+```erlang
+{_, Mappings, _} = cuttlefish_schema:files(filelib:wildcard("path/to/*.schema")).
+ok = cuttlefish_conf:generate_file(Mappings, "path/to/generated.conf").
+```
+
+This is usually handled by the `cuttlefish_rebar_plugin`, but if you're not using that then this will help.
+
