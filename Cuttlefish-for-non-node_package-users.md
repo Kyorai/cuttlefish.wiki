@@ -3,7 +3,7 @@ Basically you've to follow the steps outlined in the [Cuttlefish for node_packag
 First of you need to make sure the cuttlefish binary (aka escript) gets copied over to your release, you can do this by adding this line to your reltool.config in `overlay` section:
 
 ```erlang
-           {copy, "../deps/cuttlefish/cuttlefish", "bin/cuttlefish"},
+{copy, "../deps/cuttlefish/cuttlefish", "bin/cuttlefish"},
 ```
 
 If you want to have a custom named `.conf` file you also need to put a `rebar.config` into the `rel/` folder containing the like:
