@@ -31,12 +31,12 @@ included. You'll also need to tell reltool.config the priority of
 those files. Add them to your `{overlay, [...]}` section, like this:
 
 ```erlang
-           %% Cuttlefish Schema Files have a priority order. 
-           %% Anything in a file prefixed with 00- will override
-           %% anything in a file with a higher numbered prefix.
-           {template, "files/riak.schema", "lib/00-riak.schema"},
-           {template, "../deps/<dependency_name>/priv/<schema_name>.schema", "lib/02-<dependency>.schema"},
-           {template, "files/vm.args", "etc/vm.args"},
+%% Cuttlefish Schema Files have a priority order. 
+%% Anything in a file prefixed with 00- will override
+%% anything in a file with a higher numbered prefix.
+{template, "files/riak.schema", "lib/00-riak.schema"},
+{template, "../deps/<dependency_name>/priv/<schema_name>.schema", "lib/02-<dependency>.schema"},
+{template, "files/vm.args", "etc/vm.args"},
 ```
 
 The priority is defined as "alphabetical order". which means, if the
