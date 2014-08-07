@@ -245,7 +245,7 @@ You may have noticed that the translation fun takes an argument `Conf`. `Conf` i
 
 By the time `Conf` gets to this function, a lot has happened since it was a `.conf` file. First of all, if you omitted a variable in your `.conf` file, but it had a `default`, that default value is in `Conf`.
 
-`Conf` is a proplist, but it's keys are no longer in the form "a.b.c". For "easier" erlang processing (pattern matching, etc), the keys come in the form ["a", "b", "c"]. The values are also different. As you might imagine, in the `.conf` file, they're all just strings. If you specified a `datatype` in the `mapping`, it will be transformed into that erlang type by the time it gets here.
+`Conf` is a proplist, but its keys are no longer in the form "a.b.c". For "easier" erlang processing (pattern matching, etc), the keys come in the form ["a", "b", "c"]. The values are also different. As you might imagine, in the `.conf` file, they're all just strings. If you specified a `datatype` in the `mapping`, it will be transformed into that erlang type by the time it gets here.
 
 There are convenience functions in the `cuttlefish` module for accessing these. They allow you to pass variables in with either "a.b.c" or ["a", "b", "c"] notation. For more on that, see the `cuttlefish_variable` module.
 
