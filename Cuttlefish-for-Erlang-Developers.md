@@ -52,7 +52,7 @@ Erlangers, you already know and love `@doc` AND we didn't want you to
 worry about multiline strings and an array of strings as a member of a
 proplist. This just seemed cleaner.
 
-**@see**: If you already wrote an `@doc` for a setting, but you were descibring 
+**@see**: If you already wrote an `@doc` for a setting, but you were describing 
 how multiple settings work together, you can just specify an `@see` to that 
 mappings name. It's just a pointer to additional documentation.
 
