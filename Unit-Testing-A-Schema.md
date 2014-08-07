@@ -37,7 +37,7 @@ If you have a mapping like this:
 
 then `{{handoff_port}}` would turn into "8099". 
 
-**NOTE**: for some unidenfiable reason, if you don't put a space between the second and third `}`s, the whole thing explodes. This is a mustache issue, deal with it.
+**NOTE**: for some unidentifiable reason, if you don't put a space between the second and third `}`s, the whole thing explodes. This is a mustache issue, deal with it.
 
 **OTHER NOTE**: these substitutions are made with rebar's mustache module. If you're running eunit outside of rebar, these won't work.
 
