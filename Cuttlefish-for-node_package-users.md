@@ -1,10 +1,9 @@
-There is currently a pull request
-(https://github.com/basho/node_package/pull/78) open against
-node_package for the inclusion of cuttlefish support. When this pull
-request is merged and if you don't want to use cuttlefish, simply do
+https://github.com/basho/node_package has built-in optional support for cuttlefish. 
+
+If you don't want to use cuttlefish, simply do
 nothing.
 
-If you are awesome and want to integrate cuttlefish into your
+But if you are awesome and want to integrate cuttlefish into your
 node_package application, read on...
 
 ## rebar.config
