@@ -1,6 +1,6 @@
 As an Erlang developer, you're probably used to `application:set_env`
 and `app.config` files. The good news for you is that you can keep on
-coding that way! The... additional"" news is that people who are using
+coding that way! The... additional news is that people who are using
 your application may not understand that syntax so easily. So how can
 you help? I'm glad you asked!
 
