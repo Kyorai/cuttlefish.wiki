@@ -6,8 +6,6 @@ As of January 2014, Cuttlefish supports the following datatypes:
 
 ## {enum, Enum = [atom()|string()]}
 
-|{atom()|string(), term()}]}
-
 `enum` is great! You know the fixed set of options for a setting, so
 use this one. Those fixed options are provided in the second element
 of the enum tuple.
