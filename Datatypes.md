@@ -12,7 +12,7 @@ of the enum tuple.
 
 If you wish to map atoms or strings to some other value, use tuples instead:
 
-`{enum, Enum = {atom()|string(), term()}]}`
+`{enum, Enum = [{atom()|string(), term()}]}`
 
 ## ip
 
