@@ -91,8 +91,16 @@ Mapping = {mapping, ConfKey, ErlangConfMapping, Attributes}.
 Attributes is a proplist, and let's assume you know how those work.
 Here are the keys in that proplist that we work with:
 
-* `default` - This is the default value for the setting. If it's not
-  defined, then it is not generated in the `app.config`
+* `default` - This is the default value for the setting. When a `.conf`
+  file is generated, a line will be added to set the setting to this
+  value. Additionally, if no value is specified in the `.conf` file,
+  the value specified in the `default` attribute will be used when
+  generating the `app.config` file.
+* `new_conf_value` - If this is defined, then when you generate a
+  `.conf` file, this value will be used for the default setting. This
+  causes the `default` attribute to be overridden when generating a
+  `.conf` file, but has no effect on what default value is used when
+  generating `app.config`.
 * `commented` - If this is defined, then when you generate a `.conf`
   file the documentation for this setting appears, along with the
   setting, but the setting is commented out and that comment includes
