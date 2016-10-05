@@ -1,3 +1,5 @@
+> **Note**: If you are looking for information in how to "wire" Cuttlefish to your application, consult [Cuttlefish-for-node_package-users](Cuttlefish for node_package users) or [Cuttlefish for non-node_package users](Cuttlefish-for-non-node_package-users).
+ 
 As an Erlang developer, you're probably used to `application:set_env`
 and `app.config` files. The good news for you is that you can keep on
 coding that way! The... additional news is that people who are using
