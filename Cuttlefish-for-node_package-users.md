@@ -1,10 +1,11 @@
 https://github.com/basho/node_package has built-in optional support for cuttlefish. 
+To integrate cuttlefish into your node_package application, you will need to perform the following steps:
 
-If you don't want to use cuttlefish, simply do
-nothing.
+* Add Cuttlefish to rebar.config
+* Enable the Cuttlefish rebar plugin
+* Inform reltool.config about schema files
+* Enable Cuttlefish in vars.config
 
-But if you are awesome and want to integrate cuttlefish into your
-node_package application, read on...
 
 ## rebar.config
 
