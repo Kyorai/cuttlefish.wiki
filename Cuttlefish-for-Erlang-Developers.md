@@ -299,7 +299,7 @@ There are other cases when multiple values turn into a single
       undefined -> undefined;
       ErrorFilename -> {lager_file_backend, [{file, ErrorFilename}, {level, error}]}
     end,
-        ConsoleHandler = cuttlefish:conf_get("log.console.file", Conf) of
+        ConsoleHandler = case cuttlefish:conf_get("log.console.file", Conf) of
           undefined -> undefined;
           ConsoleFilename -> {lager_file_backend, [{file, ConsoleFilename}, {level, info}]}
         end,
